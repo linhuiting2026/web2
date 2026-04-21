@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坊巷微光·新业态智慧服务平台</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+        }
+        body{
+            background:#f9f9f9;
+            scroll-behavior: smooth;
+        }
+        /* LOGO容器 */
+        .logo-container{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:20px 0;
+            background:white;
+        }
+        /* LOGO样式 - 自带背景图+文字兜底 */
+        .logo-box{
+            width:120px;
+            height:120px;
+            border-radius:8px;
+            background:#f5f5f5 center/80% no-repeat;
+            border:1px solid #eee;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#666;
+            font-size:12px;
+        }
+        /* 社工LOGO背景（内置通用占位图） */
+        .logo-shegong{
+            background-image: url('https://picsum.photos/200/200?text=社工LOGO');
+        }
+        /* 学院LOGO背景（内置通用占位图） */
+        .logo-school{
+            background-image: url('https://picsum.photos/200/200?text=人文管理学院LOGO');
+        }
+        /* 顶部导航 */
+        .navbar{
+            background:#c72c2c;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 40px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            position:sticky;
+            top:0;
+            z-index:999;
+        }
+        .nav-logo{
+            font-size:24px;
+            font-weight:bold;
+        }
+        .nav-menu a{
+            color:white;
+            text-decoration:none;
+            margin-left:26px;
+            font-size:15px;
+            transition:0.2s;
+        }
+        .nav-menu a:hover{
+            text-decoration:underline;
+        }
+        /* 头部banner */
+        .header{
+            background:linear-gradient(135deg,#d32f2f,#b71c1c);
+            color:white;
+            text-align:center;
+            padding:50px 20px;
+        }
+        .title{
+            font-size:36px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+        .subtitle{
+            font-size:17px;
+            opacity:0.92;
+        }
+        /* 容器 */
+        .container{
+            max-width:1200px;
+            margin:30px auto;
+            padding:0 20px;
+        }
+        /* 板块标题 */
+        .section-title{
+            font-size:22px;
+            color:#b71c1c;
+            margin-bottom:16px;
+            padding-bottom:8px;
+            border-bottom:2px solid #f2c3c3;
+        }
+        /* 数据看板 */
+        .dashboard{
+            display:grid;
+            grid-template-columns:repeat(5,1fr);
+            gap:16px;
+            margin-bottom:30px;
+        }
+        .card-data{
+            background:white;
+            border-radius:12px;
+            padding:22px;
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.06);
+            border-top:3px solid #d32f2f;
+        }
+        .card-data h4{
+            font-size:14px;
+            color:#666;
+            margin-bottom:8px;
+        }
+        .card-data .num{
+            font-size:28px;
+            font-weight:bold;
+            color:#d32f2f;
+        }
+        /* 表单样式（通用） */
+        .form-card{
+            background:white;
+            border-radius:12px;
+            padding:30px;
+            box-shadow:0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom:30px;
+        }
+        .form-group{
+            margin-bottom:18px;
+        }
+        .form-group label{
+            display:block;
+            margin-bottom:6px;
+            color:#333;
+            font-weight:500;
+        }
+        .form-group input, .form-group select, .form-group textarea{
+            width:100%;
+            padding:12px 15px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:14px;
+            font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+        }
+        .form-group textarea{
+            min-height:120px;
+            resize:vertical;
+        }
+        .submit-btn{
+            background:#d32f2f;
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+        .submit-btn:hover{
+            background:#b71c1c;
+        }
+        /* 景点派单模块 */
+        .spot-card{
+            background:white;
+            border-radius:12px;
+            padding:24px;
+            margin-bottom:20px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.07);
+            cursor:pointer;
+            transition:0.3s;
+        }
+        .spot-card:hover{
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+        .spot-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:15px;
+        }
+        .spot-name{
+            font-size:18px;
+            font-weight:bold;
+            color:#d32f2f;
+        }
+        .spot-content{
+            display:none;
+            padding-top:15px;
+            border-top:1px solid #eee;
+        }
+        /* 景点图片（实景图替换） */
+        .spot-img{
+            width:100%;
+            max-height:400px;
+            border-radius:8px;
+            margin-bottom:10px;
+            background:#f5f5f5 center/cover no-repeat;
+            border:1px solid #ddd;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#999;
+            font-size:14px;
+            object-fit: cover;
+        }
+        /* 各景点专属实景图 */
+        .img-nanhou{background-image:url('https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f5a2a7e0fb1d4058965a4f83a47fa6da.png~tplv-a9rns2rl98-24:720:720.png');} /* 南后街 */
+        .img-yijin{background-image:url('https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/b254c40072eb4674b1a07e3d818b8da4.png~tplv-a9rns2rl98-24:720:720.png');} /* 衣锦坊 */
+        .img-wenru{background-image:url('https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ed04fb58e08a44f2af94932315ac4c70.png~tplv-a9rns2rl98-24:720:720.png');} /* 文儒坊 */
+        .img-guanglu{background-image:url('https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f32ef1de18804b48b3bf8440f5e0a2f3.png~tplv-a9rns2rl98-24:720:720.png');} /* 光禄坊 */
+        .img-taxiang{background-image:url('https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f4012189229b42b4945652ff1b8e5324.png~tplv-a9rns2rl98-24:720:720.png');} /* 塔巷 */
+        .img-yanfu{background-image:url('https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5a9df70f1a3e442ea7cf2bbfcc9a1d16.png~tplv-a9rns2rl98-24:720:720.png');} /* 严复故居 */
+        .img-sfqx{background-image:url('https://picsum.photos/800/400?text=三坊七巷全景');}
+        
+        .spot-desc{
+            color:#555;
+            line-height:1.7;
+        }
+        /* 地图模块 */
+        .map-box{
+            background:white;
+            border-radius:12px;
+            padding:24px;
+            margin-bottom:30px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.07);
+        }
+        /* 地图图片（内置地图占位） */
+        .map-img{
+            width:100%;
+            border-radius:8px;
+            margin-top:12px;
+            min-height:300px;
+            max-height:500px;
+            background:linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) center/cover no-repeat;
+            background-image:url('https://picsum.photos/1200/500?text=三坊七巷地图');
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#666;
+            font-size:16px;
+            border:1px solid #ddd;
+        }
+        /* 接单状态 */
+        .order-status{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:14px;
+            margin-bottom:30px;
+        }
+        .status-item{
+            background:white;
+            padding:18px;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.05);
+        }
+        .status-item .name{
+            font-size:15px;
+            margin-bottom:6px;
+        }
+        .status-on{
+            color:#1e88e5;
+            font-weight:bold;
+        }
+        .status-off{
+            color:#999;
+        }
+        /* 链接卡片 */
+        .link-box{
+            background:#fff5f5;
+            border-left:4px solid #d32f2f;
+            padding:18px 22px;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+        .link-box a{
+            color:#d32f2f;
+            text-decoration:none;
+            margin-right:20px;
+            font-weight:bold;
+        }
+        /* 底部 */
+        .footer{
+            background:#b71c1c;
+            color:white;
+            padding:30px 20px;
+            margin-top:40px;
+        }
+        .footer-content{
+            max-width:1200px;
+            margin:0 auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+        /* 底部LOGO */
+        .footer-logo{
+            width:100px;
+            height:100px;
+            border-radius:8px;
+            background:white center/80% no-repeat;
+            background-image:url('https://picsum.photos/200/200?text=社工LOGO');
+            padding:5px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#666;
+            font-size:12px;
+            border:1px solid #eee;
+        }
+        .footer-info{
+            flex:1;
+            min-width:280px;
+        }
+        .address{
+            font-size:15px;
+            line-height:1.6;
+        }
+        .copyright{
+            text-align:center;
+            margin-top:20px;
+            font-size:14px;
+            opacity:0.8;
+        }
+        /* 摄影师展示样式 */
+        .photographer-info-card{
+            background:white;
+            border-radius:12px;
+            padding:30px;
+            box-shadow:0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom:30px;
+            text-align:center;
+        }
+        /* 摄影师头像（内置头像占位） */
+        .avatar{
+            width:130px;
+            height:130px;
+            border-radius:50%;
+            margin:0 auto 20px;
+            border:4px solid #d32f2f;
+            background:linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%) center/cover no-repeat;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:12px;
+        }
+        .avatar1{background-image:url('https://picsum.photos/130/130?text=小星');}
+        .avatar2{background-image:url('https://picsum.photos/130/130?text=小羊');}
+        .avatar3{background-image:url('https://picsum.photos/130/130?text=阿凯');}
+        .avatar4{background-image:url('https://picsum.photos/130/130?text=小林');}
+        .avatar5{background-image:url('https://picsum.photos/130/130?text=小陈');}
+        .avatar6{background-image:url('https://picsum.photos/130/130?text=小郑');}
+        
+        .photographer-info-item{
+            font-size:16px;
+            margin-bottom:10px;
+            color:#333;
+        }
+        .photographer-info-item strong{
+            color:#d32f2f;
+            font-size:17px;
+        }
+        /* 多摄影师排版 */
+        .photographer-group{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+            margin-bottom:30px;
+        }
+        /* 维权中心专属样式 */
+        .rights-process{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:15px;
+            margin:20px 0 30px;
+        }
+        .process-step{
+            background:white;
+            padding:20px 15px;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+            border-top:3px solid #1e88e5;
+        }
+        .process-step .step-num{
+            width:30px;
+            height:30px;
+            line-height:30px;
+            background:#1e88e5;
+            color:white;
+            border-radius:50%;
+            margin:0 auto 10px;
+            font-weight:bold;
+        }
+        .process-step .step-title{
+            font-weight:bold;
+            color:#333;
+            margin-bottom:8px;
+        }
+        .process-step .step-desc{
+            font-size:13px;
+            color:#666;
+            line-height:1.5;
+        }
+        .faq-item{
+            background:white;
+            border-radius:8px;
+            padding:15px 20px;
+            margin-bottom:10px;
+            box-shadow:0 1px 5px rgba(0,0,0,0.05);
+        }
+        .faq-question{
+            font-weight:bold;
+            color:#d32f2f;
+            margin-bottom:5px;
+        }
+        .faq-answer{
+            font-size:14px;
+            color:#666;
+            line-height:1.6;
+        }
+        .rights-contact{
+            background:#e3f2fd;
+            border-left:4px solid #1e88e5;
+            padding:15px 20px;
+            border-radius:8px;
+            margin-top:20px;
+        }
+        .rights-contact p{
+            margin-bottom:8px;
+            color:#333;
+        }
+        .rights-contact strong{
+            color:#1e88e5;
+        }
+        /* 响应式适配 */
+        @media (max-width:768px){
+            .photographer-group{
+                grid-template-columns:repeat(2,1fr);
+            }
+            .logo-container{gap:15px;padding:10px 0;}
+            .logo-box{width:70px;height:70px;}
+            .navbar{flex-direction:column;padding:12px 20px;gap:8px;}
+            .nav-menu a{margin-left:12px;margin-right:12px;}
+            .dashboard{grid-template-columns:repeat(2,1fr);}
+            .order-status{grid-template-columns:repeat(2,1fr);}
+            .rights-process{grid-template-columns:repeat(2,1fr);}
+            .footer-logo{width:80px;height:80px;}
+        }
+        @media (max-width:480px){
+            .photographer-group{
+                grid-template-columns:1fr;
+            }
+            .rights-process{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+<!-- 景点展开/收起函数 -->
+<script>
+    function toggleSpot(id) {
+        const el = document.getElementById(id);
+        if (el.style.display === 'block') {
+            el.style.display = 'none';
+        } else {
+            el.style.display = 'block';
+        }
+    }
+</script>
+
+<!-- LOGO展示区 - 自带图片+文字兜底 -->
+<div class="logo-container">
+    <div class="logo-box logo-shegong">社工LOGO</div>
+    <div class="logo-box logo-school">人文管理学院LOGO</div>
+</div>
+
+<!-- 导航栏 -->
+<div class="navbar">
+    <div class="nav-logo">坊巷微光 · 智慧平台</div>
+    <div class="nav-menu">
+        <a href="#home">首页</a>
+        <a href="#realname">实名录入</a>
+        <a href="#dispatch">智能派单</a>
+        <a href="#map">景区地图</a>
+        <a href="#order">接单状态</a>
+        <a href="#func">平台功能</a>
+        <a href="#rights">维权中心</a>
+        <a href="#about">三坊七巷</a>
+    </div>
+</div>
+
+<!-- 头部 -->
+<div class="header" id="home">
+    <div class="title">坊巷微光·新业态智慧服务平台</div>
+    <div class="subtitle">党建引领 · 数字赋能 · 社工护航 · 服务三坊七巷新业态就业群体</div>
+</div>
+
+<div class="container">
+    <!-- 外部链接 -->
+    <div class="link-box">
+        <strong>官方资源：</strong>
+        <a href="https://www.fzsfqx.com/" target="_blank">三坊七巷官网</a>
+        <a href="https://whlyj.fuzhou.gov.cn/" target="_blank">福州文旅局</a>
+        <a href="https://www.mafengwo.cn/gonglve/10076777.html" target="_blank">三坊七巷旅游攻略</a>
+    </div>
+
+    <!-- 数据看板 -->
+    <div class="section-title">📊 平台实时数据</div>
+    <div class="dashboard">
+        <div class="card-data">
+            <h4>实名录入</h4>
+            <div class="num">58</div>
+        </div>
+        <div class="card-data">
+            <h4>今日总订单</h4>
+            <div class="num">47</div>
+        </div>
+        <div class="card-data">
+            <h4>已接单</h4>
+            <div class="num">39</div>
+        </div>
+        <div class="card-data">
+            <h4>未接单</h4>
+            <div class="num">8</div>
+        </div>
+        <div class="card-data">
+            <h4>服务点</h4>
+            <div class="num">6</div>
+        </div>
+    </div>
+
+    <!-- 实名录入系统 -->
+    <div class="section-title" id="realname">🪪 摄影师实名录入系统</div>
+    <div class="form-card">
+        <form id="realnameForm">
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" placeholder="请输入您的真实姓名" required>
+            </div>
+            <div class="form-group">
+                <label for="idcard">身份证号</label>
+                <input type="text" id="idcard" placeholder="请输入18位身份证号" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">联系电话</label>
+                <input type="tel" id="phone" placeholder="请输入手机号码" required>
+            </div>
+            <div class="form-group">
+                <label for="skill">擅长拍摄类型</label>
+                <input type="text" id="skill" placeholder="如：古建风光、人物特写、亲子拍摄等" required>
+            </div>
+            <div class="form-group">
+                <label for="address">常驻服务点</label>
+                <input type="text" id="address" placeholder="如：南后街入口、衣锦坊口等" required>
+            </div>
+            <button type="submit" class="submit-btn">提交实名信息</button>
+        </form>
+    </div>
+
+    <!-- 摄影师团队信息展示 -->
+    <div class="section-title">📸 摄影师团队信息展示</div>
+    <div class="photographer-group">
+        <!-- 摄影师1 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar1">小星<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>小星</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>古风人像、全景拍摄</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>南后街</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-on">已接单</span></div>
+        </div>
+        <!-- 摄影师2 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar2">小羊<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>小羊</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>建筑光影、戏曲人像</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>衣锦坊</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-on">已接单</span></div>
+        </div>
+        <!-- 摄影师3 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar3">阿凯<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>阿凯</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>人文纪实、细节拍摄</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>文儒坊</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-off">未接单</span></div>
+        </div>
+        <!-- 摄影师4 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar4">小林<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>小林</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>文艺特写、复古港风</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>塔巷</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-off">未接单</span></div>
+        </div>
+        <!-- 摄影师5 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar5">小陈<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>小陈</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>亲子拍摄、清新古风</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>光禄坊</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-on">已接单</span></div>
+        </div>
+        <!-- 摄影师6 -->
+        <div class="photographer-info-card">
+            <div class="avatar avatar6">小郑<br>头像</div>
+            <div class="photographer-info-item"><strong>姓名：</strong>小郑</div>
+            <div class="photographer-info-item"><strong>擅长：</strong>历史氛围、故事感拍摄</div>
+            <div class="photographer-info-item"><strong>服务点：</strong>严复故居</div>
+            <div class="photographer-info-item"><strong>状态：</strong><span class="status-on">已接单</span></div>
+        </div>
+    </div>
+
+    <!-- 智能派单中心 -->
+    <div class="section-title" id="dispatch">📦 智能派单中心 · 三坊七巷景点</div>
+    <!-- 南后街 -->
+    <div class="spot-card" onclick="toggleSpot('spot1')">
+        <div class="spot-header">
+            <div class="spot-name">1号服务点：南后街</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot1">
+            <div class="spot-img img-nanhou">南后街实景图</div>
+            <div class="spot-desc">
+                <strong>景点特色：</strong>三坊七巷核心中轴线，全长1000米，古街风貌保存完整，两侧商铺林立，灯笼长廊是标志性打卡点，适合拍摄古风人像、街景全景。<br>
+                <strong>派单规则：</strong>优先匹配擅长古风拍摄、全景构图的摄影师，日均派单量15-20单。<br>
+                <strong>机位数量：</strong>8个（含2个全景机位）。
+            </div>
+        </div>
+    </div>
+    <!-- 衣锦坊 -->
+    <div class="spot-card" onclick="toggleSpot('spot2')">
+        <div class="spot-header">
+            <div class="spot-name">2号服务点：衣锦坊</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot2">
+            <div class="spot-img img-yijin">衣锦坊实景图</div>
+            <div class="spot-desc">
+                <strong>景点特色：</strong>三坊之首，保留大量明清古建筑，水榭戏台是核心打卡点，适合拍摄古风建筑、戏曲主题人像。<br>
+                <strong>派单规则：</strong>优先匹配擅长古建筑光影、人像摆拍的摄影师，日均派单量8-12单。<br>
+                <strong>机位数量：</strong>5个（含1个戏台专属机位）。
+            </div>
+        </div>
+    </div>
+    <!-- 文儒坊 -->
+    <div class="spot-card" onclick="toggleSpot('spot3')">
+        <div class="spot-header">
+            <div class="spot-name">3号服务点：文儒坊</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot3">
+            <div class="spot-img img-wenru">文儒坊实景图</div>
+            <div class="photographer-info-item"><strong>景点特色：</strong>文化底蕴最深厚的坊巷，严复故居、郑孝胥故居坐落于此，适合拍摄人文纪实、书香主题人像。<br>
+                <strong>派单规则：</strong>优先匹配擅长人文纪实、细节拍摄的摄影师，日均派单量6-10单。<br>
+                <strong>机位数量：</strong>4个（含2个故居专属机位）。
+            </div>
+        </div>
+    </div>
+    <!-- 光禄坊 -->
+    <div class="spot-card" onclick="toggleSpot('spot4')">
+        <div class="spot-header">
+            <div class="spot-name">4号服务点：光禄坊</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot4">
+            <div class="spot-img img-guanglu">光禄坊实景图</div>
+            <div class="spot-desc">
+                <strong>景点特色：</strong>以园林景观著称，光禄吟台是核心景点，绿植覆盖率高，适合拍摄清新古风、亲子互动照片。<br>
+                <strong>派单规则：</strong>优先匹配擅长自然光影、亲子拍摄的摄影师，日均派单量7-11单。<br>
+                <strong>机位数量：</strong>5个（含1个观景台机位）。
+            </div>
+        </div>
+    </div>
+    <!-- 塔巷 -->
+    <div class="spot-card" onclick="toggleSpot('spot5')">
+        <div class="spot-header">
+            <div class="spot-name">5号服务点：塔巷</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot5">
+            <div class="spot-img img-taxiang">塔巷实景图</div>
+            <div class="spot-desc">
+                <strong>景点特色：</strong>七巷中最窄的巷弄，古砖塔遗址为标志，文艺小店密集，适合拍摄小众文艺、复古港风人像。<br>
+                <strong>派单规则：</strong>优先匹配擅长小众风格、特写拍摄的摄影师，日均派单量9-13单。<br>
+                <strong>机位数量：</strong>3个（含1个网红小店机位）。
+            </div>
+        </div>
+    </div>
+    <!-- 严复故居旁 -->
+    <div class="spot-card" onclick="toggleSpot('spot6')">
+        <div class="spot-header">
+            <div class="spot-name">6号服务点：严复故居旁</div>
+            <span>点击展开 ↓</span>
+        </div>
+        <div class="spot-content" id="spot6">
+            <div class="spot-img img-yanfu">严复故居实景图</div>
+            <div class="spot-desc">
+                <strong>景点特色：</strong>历史氛围浓厚，青石板路+古门头是标志性场景，适合拍摄沉浸式古风、历史主题人像。<br>
+                <strong>派单规则：</strong>优先匹配擅长古风氛围、故事感拍摄的摄影师，日均派单量5-9单。<br>
+                <strong>机位数量：</strong>4个（含2个故居周边机位）。
+            </div>
+        </div>
+    </div>
+
+    <!-- 景区地图 -->
+    <div class="section-title" id="map">🗺️ 三坊七巷高清地图</div>
+    <div class="map-box">
+        <h3>三坊七巷摄影师服务点分布地图</h3>
+        <div class="map-img">三坊七巷服务点分布地图<br>（经度/纬度标注）</div>
+        <p style="margin-top:10px;color:#666;">
+            ✅ 1号：南后街入口（经度119.3062°E，纬度26.0753°N）<br>
+            ✅ 2号：衣锦坊口（经度119.3048°E，纬度26.0765°N）<br>
+            ✅ 3号：文儒坊广场（经度119.3035°E，纬度26.0772°N）<br>
+            ✅ 4号：光禄坊观景台（经度119.3021°E，纬度26.0780°N）<br>
+            ✅ 5号：塔巷口（经度119.3071°E，纬度26.0768°N）<br>
+            ✅ 6号：严复故居旁（经度119.3055°E，纬度26.0768°N）
+        </p>
+    </div>
+
+    <!-- 实时接单状态 -->
+    <div class="section-title" id="order">📸 摄影师实时接单状态</div>
+    <div class="order-status">
+        <div class="status-item">
+            <div class="name">小星（南后街）</div>
+            <div class="status-on">✅ 已接单</div>
+        </div>
+        <div class="status-item">
+            <div class="name">小羊（衣锦坊）</div>
+            <div class="status-on">✅ 已接单</div>
+        </div>
+        <div class="status-item">
+            <div class="name">阿凯（文儒坊）</div>
+            <div class="status-off">⏸️ 未接单</div>
+        </div>
+        <div class="status-item">
+            <div class="name">小林（塔巷）</div>
+            <div class="status-off">⏸️ 未接单</div>
+        </div>
+    </div>
+
+    <!-- 平台功能 -->
+    <div class="section-title" id="func">🛠️ 智慧平台核心功能</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:30px;">
+        <div class="spot-card" onclick="alert('机位预约系统：可在线预约6大服务点所有机位，预约时段1小时/次，支持提前24小时预约')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">📍 机位预约管理</h3>
+            <p>点击查看详情 →</p>
+        </div>
+        <div class="spot-card" onclick="alert('维权调处通道：提交纠纷描述+证据照片，社工1小时内响应，72小时内闭环处理')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">⚖️ 维权调处中心</h3>
+            <p>点击查看详情 →</p>
+        </div>
+        <div class="spot-card" onclick="alert('技能培训课堂：每周三14:00-16:00，南后街服务站线下培训，每月2期线上直播课')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">🎓 技能培训课堂</h3>
+            <p>点击查看详情 →</p>
+        </div>
+        <div class="spot-card" onclick="alert('师徒结对计划：资深摄影师带教期3个月，带教完成可获“坊巷优秀导师”认证')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">🤝 师徒结对计划</h3>
+            <p>点击查看详情 →</p>
+        </div>
+        <div class="spot-card" onclick="alert('志愿服务管理：公益拍摄时长累计满20小时，可获福州文旅局颁发的志愿服务证书')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">❤️ 志愿服务管理</h3>
+            <p>点击查看详情 →</p>
+        </div>
+        <div class="spot-card" onclick="alert('社工服务记录：每位摄影师建立专属服务档案，包含需求评估、介入措施、回访记录等')">
+            <h3 style="color:#d32f2f;margin-bottom:10px;">📊 社工服务记录</h3>
+            <p>点击查看详情 →</p>
+        </div>
+    </div>
+
+    <!-- 维权中心板块 -->
+    <div class="section-title" id="rights">⚖️ 新业态从业者维权中心</div>
+    
+    <!-- 维权纠纷提交表单 -->
+    <div class="form-card">
+        <h3 style="color:#d32f2f;margin-bottom:20px;text-align:center;">📝 纠纷维权申请提交</h3>
+        <form id="rightsForm">
+            <div class="form-group">
+                <label for="rightsName">申请人姓名</label>
+                <input type="text" id="rightsName" placeholder="请输入您的真实姓名" required>
+            </div>
+            <div class="form-group">
+                <label for="rightsPhone">联系电话</label>
+                <input type="tel" id="rightsPhone" placeholder="请输入手机号码" required>
+            </div>
+            <div class="form-group">
+                <label for="rightsType">纠纷类型</label>
+                <select id="rightsType" required>
+                    <option value="">请选择纠纷类型</option>
+                    <option value="订单纠纷">订单纠纷（客户拒付费用/爽约）</option>
+                    <option value="场地纠纷">场地纠纷（机位被占用/驱赶）</option>
+                    <option value="权益侵害">权益侵害（肖像权/作品版权侵权）</option>
+                    <option value="其他纠纷">其他纠纷</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="rightsLocation">纠纷发生地点</label>
+                <input type="text" id="rightsLocation" placeholder="如：南后街35号、衣锦坊水榭戏台旁" required>
+            </div>
+            <div class="form-group">
+                <label for="rightsTime">纠纷发生时间</label>
+                <input type="datetime-local" id="rightsTime" required>
+            </div>
+            <div class="form-group">
+                <label for="rightsDesc">纠纷详细描述</label>
+                <textarea id="rightsDesc" placeholder="请详细描述纠纷经过、您的诉求（如：要求赔偿、道歉、协调解决等）" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="rightsEvidence">证据材料说明</label>
+                <input type="text" id="rightsEvidence" placeholder="如：聊天记录截图、现场照片、视频等（可后续补充上传）">
+            </div>
+            <button type="submit" class="submit-btn">提交维权申请</button>
+        </form>
+    </div>
+
+    <!-- 维权处理流程 -->
+    <div class="section-title">📋 维权处理流程</div>
+    <div class="rights-process">
+        <div class="process-step">
+            <div class="step-num">1</div>
+            <div class="step-title">提交申请</div>
+            <div class="step-desc">在线填写维权表单，提交纠纷信息和诉求</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">2</div>
+            <div class="step-title">社工响应</div>
+            <div class="step-desc">专属社工1小时内联系您，核实纠纷信息</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">3</div>
+            <div class="step-title">调解处理</div>
+            <div class="step-desc">社工介入协调双方，提出解决方案</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">4</div>
+            <div class="step-title">结果反馈</div>
+            <div class="step-desc">72小时内反馈处理结果，形成闭环记录</div>
+        </div>
+    </div>
+
+    <!-- 维权常见问题 -->
+    <div class="section-title">❓ 维权常见问题</div>
+    <div class="faq-item">
+        <div class="faq-question">Q1：提交维权申请后多久能得到回复？</div>
+        <div class="faq-answer">A：专属社工将在1小时内与您取得联系，核实纠纷相关信息；简单纠纷24小时内解决，复杂纠纷72小时内给出处理方案。</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Q2：没有证据材料可以提交维权申请吗？</div>
+        <div class="faq-answer">A：可以提交，社工将协助您收集相关证据（如现场取证、协调调取监控等），但建议尽可能提供聊天记录、照片等佐证材料。</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Q3：维权处理不满意度该怎么办？</div>
+        <div class="faq-answer">A：可向平台客服反馈（联系电话：0591-XXXXXXX），平台将启动二次调解，必要时协调文旅局、司法所等部门介入。</div>
+    </div>
+
+    <!-- 维权联系方式 -->
+    <div class="rights-contact">
+        <p><strong>紧急联系：</strong>0591-XXXXXXX（工作日9:00-18:00）</p>
+        <p><strong>社工服务站地址：</strong>福州市鼓楼区南后街88号三坊七巷社工服务中心</p>
+        <p><strong>线上反馈邮箱：</strong>sfqx@help.com</p>
+    </div>
+
+    <!-- 三坊七巷介绍 -->
+    <div class="section-title" id="about">🏮 三坊七巷简介</div>
+    <div class="form-card">
+        <p style="color:#555;line-height:1.8;">
+            三坊七巷是福州老城区经历了建国后的拆迁建设后留存下来的历史街区之一，是福州的历史之源、文化之根，自晋、唐形成起，便是贵族和士大夫的聚居地，清至民国走向辉煌。区域内现存古民居约270座，有159处被列入保护建筑。以沈葆桢故居、林觉民故居、严复故居等9处典型建筑为代表的三坊七巷古建筑群，被国务院公布为全国重点文物保护单位。<br><br>
+            本平台聚焦三坊七巷摄影新业态从业者，通过数字化手段实现实名管理、智能派单、权益保障等全流程服务，助力新业态从业者规范发展、安心就业。
+        </p>
+        <div class="spot-img img-sfqx" style="margin-top:15px;">三坊七巷全景</div>
+    </div>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">社工LOGO</div>
+        <div class="footer-info">
+            <h3 style="margin-bottom:10px;">坊巷微光·新业态智慧服务平台</h3>
+            <div class="address">
+                地址：福州市鼓楼区南后街88号三坊七巷社工服务中心<br>
+                联系电话：0591-XXXXXXX | 邮箱：sfqx@help.com
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2025 坊巷微光·新业态智慧服务平台 版权所有 | 闽ICP备XXXXXXXX号
+    </div>
+</div>
+
+</body>
+</html>
